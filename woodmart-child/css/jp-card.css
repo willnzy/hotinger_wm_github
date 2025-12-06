@@ -1,0 +1,513 @@
+/**
+ * Joy Product Card - Styles
+ * @version 1.2.0
+ */
+
+/* ============================================
+   0. RESET & HIDE WOODMART DEFAULTS
+   ============================================ */
+/* Hide old joy-* labels on collection pages */
+.product-grid-item .joy-top-right-group,
+.product-grid-item .joy-bottom-right-group,
+.jp-card .joy-top-right-group,
+.jp-card .joy-bottom-right-group {
+    display: none !important;
+}
+
+/* Hide Woodmart default sale badge */
+.jp-card .onsale,
+.jp-card .product-labels .onsale,
+.jp-card .product-label.onsale,
+.jp-card .product-labels .product-label {
+    display: none !important;
+}
+
+/* Prevent text selection on double-click */
+.jp-card,
+.jp-card img,
+.jp-card__image-area,
+.jp-card__image-link {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.jp-card img {
+    pointer-events: none;
+}
+
+.jp-card__image-link {
+    pointer-events: auto;
+}
+
+/* ============================================
+   0.1 WISHLIST BUTTON POSITION
+   ============================================ */
+.product-grid-item .product-element-top .wd-buttons.wd-pos-r-t {
+    top: auto !important;
+    right: auto !important;
+    bottom: 15px !important;
+    left: 15px !important;
+    z-index: 20;
+}
+
+.product-grid-item .product-element-top .wd-buttons {
+    align-items: flex-start !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+}
+
+.product-grid-item .wd-action-btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.product-grid-item .wd-wishlist-btn a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 35px !important;
+    height: 35px !important;
+    line-height: 35px !important;
+    background-color: #fff !important;
+    border-radius: 50% !important;
+    border: none !important;
+    color: #333 !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15) !important;
+    transition: all 0.3s ease;
+}
+
+.product-grid-item .wd-wishlist-btn a:hover {
+    background-color: #000 !important;
+    color: #fff !important;
+}
+
+/* ============================================
+   CSS VARIABLES
+   ============================================ */
+:root {
+    --jp-promo-bg: #E53935;
+    --jp-hot-bg: #FF7043;
+    --jp-new-bg: #4CAF50;
+    --jp-discount-bg: #E53935;
+    --jp-attr-bg: #000;
+    --jp-price-regular: #999;
+    --jp-price-sale: #E53935;
+    --jp-price-save: #4CAF50;
+    --jp-btn-bg: #000;
+    --jp-btn-hover: #333;
+    --jp-btn-notify: #FF9800;
+    --jp-border-color: #e0e0e0;
+}
+
+/* ============================================
+   CARD BASE
+   ============================================ */
+.jp-card {
+    position: relative;
+}
+
+.jp-card__image-area {
+    position: relative;
+}
+
+.jp-card__content {
+    padding: 10px 0 0;
+}
+
+/* ============================================
+   BADGES - LEFT (Promo/Discount)
+   ============================================ */
+.jp-card__badges-left {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.jp-card__badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 3px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.jp-card__badge--promo,
+.jp-card__badge--hot {
+    background: var(--jp-promo-bg);
+}
+
+.jp-card__badge--new {
+    background: var(--jp-new-bg);
+}
+
+.jp-card__badge--discount {
+    background: var(--jp-discount-bg);
+}
+
+/* ============================================
+   BADGES - RIGHT (Attributes)
+   ============================================ */
+.jp-card__badges-right {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.jp-card__badge--attr {
+    background: var(--jp-attr-bg);
+    min-width: 60px;
+    text-align: center;
+}
+
+.jp-card__badge--nicotine {
+    min-width: auto;
+}
+
+/* Strength Dots */
+.jp-card__strength {
+    background: #000;
+    padding: 6px 10px;
+    border-radius: 3px;
+}
+
+.jp-dots {
+    display: flex;
+    gap: 3px;
+}
+
+.jp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: 1px solid #fff;
+}
+
+.jp-dot--filled {
+    background: #fff;
+}
+
+/* ============================================
+   FLAVOR TAG
+   ============================================ */
+.jp-card__flavor-tag {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background: #fff;
+    border: 2px solid #8C8C8C;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ============================================
+   PRICE ROW (Above dropdowns)
+   ============================================ */
+.jp-card__price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+    min-height: 20px;
+}
+
+.jp-price-del {
+    font-size: 13px;
+    color: var(--jp-price-regular);
+    text-decoration: line-through;
+}
+
+.jp-price-current {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--jp-price-sale);
+}
+
+.jp-price-save {
+    font-size: 12px;
+    color: var(--jp-price-save);
+    font-weight: 600;
+}
+
+/* ============================================
+   SELECT DROPDOWNS
+   ============================================ */
+.jp-card__select-wrapper {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.jp-card__select {
+    width: 100%;
+    padding: 10px 35px 10px 12px;
+    font-size: 13px;
+    border: 1px solid var(--jp-border-color);
+    border-radius: 4px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 12px center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.jp-card__select:hover {
+    border-color: #999;
+}
+
+.jp-card__select:focus {
+    outline: none;
+    border-color: #333;
+}
+
+/* Disabled state */
+.jp-card--disabled .jp-card__select {
+    background-color: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   ADD-ON SECTION
+   ============================================ */
+.jp-card__addon-section {
+    margin: 12px 0;
+}
+
+.jp-card__addon-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.jp-card__addon-price-row {
+    margin-bottom: 8px;
+}
+
+.jp-card__addon-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.jp-card__addon-thumb {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--jp-border-color);
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f9f9f9;
+}
+
+.jp-card__addon-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.jp-card__addon-select-wrapper {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 0;
+}
+
+/* ============================================
+   TOTAL ROW
+   ============================================ */
+.jp-card__total {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+    padding: 10px 12px;
+    background: #f9f9f9;
+    border-radius: 4px;
+}
+
+.jp-card__total-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.jp-card__total-prices {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.jp-card__total-del {
+    font-size: 14px;
+    color: var(--jp-price-regular);
+    text-decoration: line-through;
+}
+
+.jp-card__total-current {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--jp-price-sale);
+}
+
+.jp-card__total-save {
+    font-size: 12px;
+    color: var(--jp-price-save);
+    font-weight: 600;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.jp-card__actions {
+    margin-top: 10px;
+}
+
+.jp-card__btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.jp-card__btn--cart {
+    background: var(--jp-btn-bg);
+    color: #fff;
+}
+
+.jp-card__btn--cart:hover {
+    background: var(--jp-btn-hover);
+}
+
+.jp-card__btn--cart.jp-btn--loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.jp-card__btn--cart.jp-btn--added {
+    background: var(--jp-price-save);
+}
+
+.jp-card__btn--notify {
+    background: var(--jp-btn-notify);
+    color: #fff;
+}
+
+.jp-card__btn--notify:hover {
+    background: #F57C00;
+    color: #fff;
+}
+
+/* ============================================
+   OUT OF STOCK STATE
+   ============================================ */
+.jp-card--out-of-stock .jp-card__image-area::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.5);
+    pointer-events: none;
+}
+
+.jp-card--out-of-stock .jp-card__badges-left {
+    opacity: 0.6;
+}
+
+/* ============================================
+   LOADING STATE
+   ============================================ */
+.jp-card--loading .jp-card__total,
+.jp-card--loading .jp-card__price-row {
+    opacity: 0.6;
+}
+
+/* ============================================
+   RESPONSIVE - TABLET
+   ============================================ */
+@media (max-width: 1024px) {
+    .jp-card__badge {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+    
+    .jp-card__flavor-tag {
+        font-size: 10px;
+        padding: 3px 10px;
+    }
+    
+    .jp-card__select {
+        font-size: 12px;
+        padding: 8px 30px 8px 10px;
+    }
+    
+    .jp-card__total-current {
+        font-size: 16px;
+    }
+}
+
+/* ============================================
+   RESPONSIVE - MOBILE
+   ============================================ */
+@media (max-width: 576px) {
+    .jp-card__addon-thumb {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .jp-card__btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+}
+
+/* ============================================
+   ACCESSIBILITY
+   ============================================ */
+.jp-card__select:focus {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
+
+.jp-card__btn:focus {
+    outline: 2px solid #333;
+    outline-offset: 2px;
+}
